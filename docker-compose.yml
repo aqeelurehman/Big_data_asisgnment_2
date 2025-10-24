@@ -1,0 +1,18 @@
+services:
+  hadoop:
+    image: apache/hadoop:3.3.6
+    container_name: hadoop
+    user: root
+    ports:
+      - "9870:9870"
+      - "9864:9864"
+      - "9000:9000"
+    environment:
+      - HDFS_NAMENODE_USER=root
+      - HDFS_DATANODE_USER=root
+      - HDFS_SECONDARYNAMENODE_USER=root
+    entrypoint: >
+      bash -c "/opt/hadoop/bin/hdfs namenode -format -force || true; /opt/hadoop/sbin/start-dfs.sh; sleep 3; /opt/hadoop/bin/hdfs dfs -ls / || true; while true; do sleep 1000; done"
+    tty: true
+volumes:
+  hadoop_data:
